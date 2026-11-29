@@ -175,6 +175,7 @@ export declare type NpcSchema = {
         isAggressive?: boolean
         finderName?: string
         finderExpiresAt?: number
+        heroAttendees?: ReadonlyArray<{userId: string; displayName: string; nearby: boolean}>
     },
     // hero: {
     //     level: number

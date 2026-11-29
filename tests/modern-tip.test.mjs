@@ -84,6 +84,31 @@ test('NPC tooltip displays an active finder and hides an expired finder', async 
   state.value.npcPayload = false;
  }
 });
+test('hero tooltip shows signup states and escapes Discord names in all layouts', async () => {
+ const {state} = useToolTip();
+ const inner = {
+  name: 'Heros', rank: 'HERO', lvl: 80,
+  finderName: 'Znalazca A', finderExpiresAt: Date.now() + 60_000,
+  heroAttendees: [
+   {userId: '42', displayName: 'Rycerz <test>', nearby: false},
+   {userId: '43', displayName: 'Mag', nearby: true},
+  ],
+ };
+ try {
+  state.value.npcPayload = {schema: {inner}};
+  for (const tipVersion of ['modern', 'retro', 'legacy']) {
+   const html = await renderToString(createSSRApp(RockTip, {tipVersion}));
+   assert.match(html, /Znalazca A.*Zgłoszeni/);
+   assert.match(html, /Rycerz &lt;test&gt; · w drodze/);
+   assert.match(html, /npc-hero-signups__nearby">Mag · na miejscu/);
+  }
+  state.value.npcPayload.schema.inner.heroAttendees = [];
+  assert.doesNotMatch(await renderToString(createSSRApp(RockTip)), /Zgłoszeni/);
+ } finally {
+  state.value.npcPayload = false;
+ }
+});
+
 test('character tips show the linked Discord account in every tip version',async()=>{
  const {state}=useToolTip();
  state.value.otherPayload={schema:{inner:{name:'Gracz',level:50,profession:'w',wanted:false,discordName:'gracz<dc>'}}};

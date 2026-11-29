@@ -54,13 +54,15 @@ const character = computed(() => {
     const other = state.value.otherPayload;
     return other ? other.schema.inner : undefined;
 });
+const npc = computed(() => state.value.npcPayload || undefined);
+const heroAttendees = computed(() => npc.value?.schema.inner.heroAttendees ?? []);
 const npcFinderName = ref<string>();
-watch(() => {
-    const npc = state.value.npcPayload;
-    return npc ? npc.schema.inner : undefined;
-}, (npc, _, onCleanup) => {
-    const remaining = (npc?.finderExpiresAt ?? 0) - Date.now();
-    npcFinderName.value = remaining > 0 ? npc?.finderName : undefined;
+watch([
+    () => npc.value?.schema.inner.finderName,
+    () => npc.value?.schema.inner.finderExpiresAt,
+], ([name, expiresAt], _, onCleanup) => {
+    const remaining = (expiresAt ?? 0) - Date.now();
+    npcFinderName.value = remaining > 0 ? name : undefined;
     if (npcFinderName.value && typeof window !== 'undefined') {
         const timeout = setTimeout(() => { npcFinderName.value = undefined; }, remaining);
         onCleanup(() => clearTimeout(timeout));
@@ -511,6 +513,15 @@ const comparisonItem = computed(() => props.tipVersion === 'modern' && state.val
                     <div v-if="npcFinderName" class="npc-finder">
                         <span class="npc-finder__label">Znalazca</span>
                         <span class="npc-finder__name">{{ npcFinderName }}</span>
+                    </div>
+                    <div v-if="heroAttendees.length" class="npc-hero-signups">
+                        <span class="npc-finder__label">Zgłoszeni</span>
+                        <ul class="npc-hero-signups__list">
+                            <li v-for="attendee in heroAttendees" :key="attendee.userId"
+                                :class="{'npc-hero-signups__nearby': attendee.nearby}">
+                                {{ attendee.displayName }} · {{ attendee.nearby ? 'na miejscu' : 'w drodze' }}
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </template>

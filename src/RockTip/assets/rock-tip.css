@@ -839,3 +839,25 @@ RIP + PET + GATE
 .rockTip[data-version='modern'][data-type='npc'] > .tip-wrapper > .inner > .npc-finder {
     border-top-color: #ffffff24;
 }
+
+.rockTip[data-type='npc'] .npc-hero-signups {
+    width: 100%;
+    margin-top: 5px;
+    padding-top: 4px;
+    border-top: 1px solid rgba(255, 213, 120, 0.28);
+    text-align: center;
+}
+
+.rockTip[data-type='npc'] .npc-hero-signups__list {
+    margin: 2px 0 0;
+    padding: 0;
+    list-style: none;
+    color: #ffb46c;
+    font-size: 11px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.rockTip[data-type='npc'] .npc-hero-signups__nearby {
+    color: #94e9a1;
+}

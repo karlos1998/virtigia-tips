@@ -148,7 +148,9 @@ const triggerEnter = async (el: HTMLElement, binding?: DirectiveBinding) => {
 
     state.value.gatePayload = el.dataset.gate ? JSON.parse(el.dataset.gate) : false
     state.value.troopPayload = el.dataset.troop ? JSON.parse(el.dataset.troop) : false
-    state.value.npcPayload = el.dataset.npc ? JSON.parse(el.dataset.npc) : false
+    state.value.npcPayload = binding?.modifiers.npc
+        ? {schema: {inner: binding.value}}
+        : el.dataset.npc ? JSON.parse(el.dataset.npc) : false
     state.value.itemPayload = el.dataset.item ? JSON.parse(el.dataset.item) : false
     state.value.otherPayload = el.dataset.other ? JSON.parse(el.dataset.other) : false
     state.value.ripPayload = el.dataset.rip ? JSON.parse(el.dataset.rip) : false
