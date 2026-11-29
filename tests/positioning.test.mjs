@@ -26,12 +26,12 @@ test('includes the gap and viewport padding when testing vertical fit',async()=>
  const {x,y}=await place(rect(800,305,32,32),[350,300],[1000,640]);
  assert.equal(x,446);assert.equal(y,171);
 });
-test('respects explicit direction, flips at viewport edges and includes page scroll',async()=>{
+test('respects explicit direction, flips at viewport edges in viewport coordinates while scrolled',async()=>{
  const {api,x}=await place(rect(20,200,32,32),[200,100],[1000,700],'left');
  assert.equal(x,56);
  window.scrollX=10;window.scrollY=100;
  api.reposition('right');
- assert.equal(api.state.value.positionX,66);assert.equal(api.state.value.positionY,266);
+ assert.equal(api.state.value.positionX,56);assert.equal(api.state.value.positionY,166);
 });
 test('uses canvas target bounds for both side choice and final position',async()=>{
  const {x,y}=await place(rect(0,0,1000,700),[350,620],[1000,700],'top','800,300,32,32');

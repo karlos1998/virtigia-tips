@@ -78,8 +78,8 @@ const reposition = (tipDirection: TipDirection = state.value.direction) => {
             top: clamp(candidates[side].top, height, viewportHeight),
         })).sort((a, b) => overlap(a) - overlap(b))[0]
     }
-    state.value.positionX = position.left + window.scrollX
-    state.value.positionY = position.top + window.scrollY
+    state.value.positionX = position.left
+    state.value.positionY = position.top
 }
 
 const updateDataset = (el: HTMLElement, binding: DirectiveBinding) => {
@@ -177,7 +177,10 @@ const triggerEnter = async (el: HTMLElement, binding?: DirectiveBinding) => {
 
     state.value.direction = tipDirection
     await nextTick(() => {
-        if (state.value.opened && state.value.target === el) reposition(tipDirection)
+        if (state.value.opened && state.value.target === el) {
+            if (state.value.element) state.value.element.scrollTop = 0
+            reposition(tipDirection)
+        }
     })
 }
 

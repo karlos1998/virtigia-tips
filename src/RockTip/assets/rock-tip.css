@@ -46,7 +46,10 @@
 
 
 .rockTip {
-    position: absolute;
+    position: fixed;
+    box-sizing: border-box;
+    max-block-size: calc(100vh - 12px);
+    max-block-size: calc(100dvh - 12px);
     background: var(--rockTip-static--background-color);
     color: var(--rockTip-static--color-text);
     border: 0.20rem double var(--rockTip-static--color-border);
@@ -61,6 +64,23 @@
     max-width: calc(100vw - 12px);
     
     z-index:99999999;
+}
+
+.rockTip[data-scrollable='true'] {
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+
+.rockTip > .rock-tip__scroll-hint {
+    position: sticky;
+    inset-block-end: 0;
+    padding: 2px 6px;
+    background: var(--rockTip-static--background-color);
+    color: var(--rockTip-static--color-text);
+    border-top: 1px solid currentColor;
+    font-size: 10px;
+    text-align: center;
 }
 
 .rockTip > .tip-wrapper {

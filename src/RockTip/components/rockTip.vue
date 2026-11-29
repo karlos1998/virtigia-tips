@@ -17,6 +17,21 @@ const position = computed(() => ({
 }));
 
 const element = ref<HTMLElement | null>(null);
+const content = ref<HTMLElement | null>(null);
+const scrollable = ref(false);
+
+const scrollTip = (event: WheelEvent) => {
+    const tip = element.value;
+    const target = state.value.target;
+    if (!state.value.opened || !scrollable.value || !tip || !target || event.ctrlKey
+        || !event.deltaY || !(event.target instanceof Node) || !target.contains(event.target)) {
+        return;
+    }
+
+    event.preventDefault();
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? tip.clientHeight : 1;
+    tip.scrollTop += event.deltaY * unit;
+};
 
 let resizeObserver: ResizeObserver | undefined;
 let observedElement: HTMLElement | null = null;
@@ -26,7 +41,10 @@ const refreshPosition = () => {
     // Never change layout inside ResizeObserver delivery. Coalesce size, scroll and resize events.
     positionFrame = window.requestAnimationFrame(() => {
         positionFrame = undefined;
-        if (state.value.opened) reposition();
+        if (state.value.opened && element.value && content.value) {
+            scrollable.value = content.value.offsetHeight > element.value.clientHeight;
+            reposition();
+        }
     });
 };
 onMounted(() => {
@@ -36,8 +54,10 @@ onMounted(() => {
         if (typeof ResizeObserver !== 'undefined') {
             resizeObserver = new ResizeObserver(refreshPosition);
             resizeObserver.observe(element.value);
+            if (content.value) resizeObserver.observe(content.value);
         }
     }
+    window.addEventListener('wheel', scrollTip, {capture: true, passive: false});
     window.addEventListener('resize', refreshPosition);
     window.addEventListener('scroll', refreshPosition, true);
 });
@@ -45,9 +65,18 @@ onUnmounted(() => {
     resizeObserver?.disconnect();
     if (positionFrame !== undefined) window.cancelAnimationFrame(positionFrame);
     if (state.value.element === observedElement) setToolTipElement(null);
+    window.removeEventListener('wheel', scrollTip, true);
     window.removeEventListener('resize', refreshPosition);
     window.removeEventListener('scroll', refreshPosition, true);
 });
+
+watch(() => state.value.opened, opened => {
+    if (opened) {
+        refreshPosition();
+    } else {
+        scrollable.value = false;
+    }
+}, {flush: 'post'});
 
 const selfProperties = state;
 const character = computed(() => {
@@ -181,8 +210,9 @@ const comparisonItem = computed(() => props.tipVersion === 'modern' && state.val
            }
            return selfProperties.target?.dataset.color;
          })()"
+         :data-scrollable="scrollable || undefined"
          ref="element">
-        <div class="tip-wrapper">
+        <div class="tip-wrapper" ref="content">
             <div class="corners">
                 <div class="leftTop" />
                 <div class="rightBottom" />
@@ -545,6 +575,7 @@ const comparisonItem = computed(() => props.tipVersion === 'modern' && state.val
                 </div>
             </template>
         </div>
+        <div v-if="scrollable" class="rock-tip__scroll-hint">Przewiń kółkiem</div>
     </div>
 </template>
 
