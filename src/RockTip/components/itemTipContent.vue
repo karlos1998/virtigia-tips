@@ -52,7 +52,7 @@ const tagStats = computed(() => isModern.value ? itemOrders.value.tags.filter(st
 const modernSection = (stat: string) => isModern.value
     && (itemOrders.value.bonuses.includes(stat) || itemOrders.value.tags.includes(stat))
     && !!renderItemAttribute(stat, props.item.attributes ?? {});
-const hasPrice = computed(() => !!props.item.price && priceFormatter(props.item.price) !== '0');
+const formattedPrice = computed(() => priceFormatter(props.item.price || 0));
 /** Margonem modern writes the loot date as 19.09.2025 (classic keeps 19/9/2025). */
 const modernLootedWith = computed(() => renderItemAttribute('lootedWith', props.item.attributes ?? {})
     .replace(/W dniu (\d{1,2})\/(\d{1,2})\/(\d{4})/, (_, day, month, year) => `W dniu ${day.padStart(2, '0')}.${month.padStart(2, '0')}.${year}`));
@@ -213,8 +213,8 @@ function isLimitFulfilled(attributeName: string): boolean {
                         v-html="renderItemAttribute(currentStat, item.attributes)"
                     />
                 </div>
-                <div v-if="isModern && hasPrice" class="modern-price">
-                    <span>Wartość: {{ priceFormatter(item.price) }}</span>
+                <div v-if="isModern && formattedPrice !== '0'" class="modern-price">
+                    <span>Wartość: {{ formattedPrice }}</span>
                     <div v-if="item.currency" :data-type="item.currency" />
                 </div>
             </div>
@@ -225,8 +225,8 @@ function isLimitFulfilled(attributeName: string): boolean {
             <div v-for="stat in missingStats" :key="stat" :data-stat="stat" v-html="renderItemAttribute(stat, comparisonItem!.attributes)" />
         </section>
         <div v-if="!isModern" class="footer">
-            <div v-if="hasPrice" class="price">
-                <span>Wartość: {{ priceFormatter(item.price) }}</span>
+            <div v-if="formattedPrice !== '0'" class="price">
+                <span>Wartość: {{ formattedPrice }}</span>
                 <div v-if="item.currency" :data-type="item.currency" />
             </div>
         </div>

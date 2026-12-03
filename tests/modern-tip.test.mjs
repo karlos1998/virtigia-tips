@@ -28,6 +28,15 @@ test('modern content without an image or visible title has no broken or duplicat
  assert.doesNotMatch(await renderToString(createSSRApp(ItemTipContent,{item,tipVersion:'modern',showTitle:false})),/modern-tip-item-icon/);
 });
 
+test('item content omits the value for missing and zero prices', async () => {
+ for (const tipVersion of ['modern', 'retro']) {
+  for (const price of [undefined, 0]) {
+   const html = await renderToString(createSSRApp(ItemTipContent, {item: {...item, price, currency: 'gold'}, tipVersion}));
+   assert.doesNotMatch(html, /Wartość:|data-type="gold"/);
+  }
+ }
+});
+
 test('modern header puts type below name and quality below header; retro keeps the original order',async()=>{
  const modern=await renderToString(createSSRApp(ItemTipContent,{item:{...item,attributes:{upgradedByPercent:12}},tipVersion:'modern'}));
  assert.ok(modern.indexOf('class="name"')<modern.indexOf('class="category"'));
@@ -181,8 +190,9 @@ test('modern item tip puts legendary bonus, loot info and description in own sec
   }};
   const modern = await renderToString(createSSRApp(ItemTipContent, {item: legendary, tipVersion: 'modern', heroLvl: 300, heroProfession: 'w'}));
   const retro0 = await renderToString(createSSRApp(ItemTipContent, {item: legendary}));
-  const order = ['data-stat="criticalChance"', 'modern-legendary-bonus', 'modern-looted-with', 'modern-description', 'data-stat="isPermanentlyBounded"', 'data-stat="needProfessions"', 'modern-price'];
+  const order = ['data-stat="criticalChance"', 'modern-legendary-bonus', 'modern-looted-with', 'modern-description', 'data-stat="isPermanentlyBounded"', 'data-stat="needProfessions"', 'data-stat="needLevel"', 'modern-price'];
   order.reduce((previous, marker) => { const at = modern.indexOf(marker); assert.ok(at > previous, marker); return at; }, -1);
+  assert.match(modern, /class="modern-price"><span>Wartość: 558\.89k<\/span><div data-type="gold"><\/div>/);
   assert.match(modern, /modern-looted-with[^>]*>W dniu \d{2}\.\d{2}\.2026 .*Tezcatlipoca przez Karlos/);
   assert.match(retro0, /W dniu \d{1,2}\/\d{1,2}\/2026/);
   assert.equal((modern.match(/data-stat="legendaryBon"/g) || []).length, 1);

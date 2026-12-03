@@ -454,14 +454,16 @@ HTML
     gap: 0.25rem;
 }
 
-.rockTip[data-type='item'] > .tip-wrapper > .inner > .footer > .price [data-type='dragonTear'] {
+.rockTip[data-type='item'] > .tip-wrapper > .inner > .footer > .price [data-type='dragonTear'],
+.item-tip-content[data-tip-version='modern'] .modern-price > [data-type='dragonTear'] {
     background-image: var(--rockTip-item--currency-draconite);
     height: 32px;
     width: 32px;
     zoom: 0.65;
 }
 
-.rockTip[data-type='item'] > .tip-wrapper > .inner > .footer > .price [data-type='honor'] {
+.rockTip[data-type='item'] > .tip-wrapper > .inner > .footer > .price [data-type='honor'],
+.item-tip-content[data-tip-version='modern'] .modern-price > [data-type='honor'] {
     background-image: var(--rockTip-item--currency-honor);
     transform: translateY(2px);
     height: 2.063rem;
@@ -469,7 +471,8 @@ HTML
     zoom: 0.65;
 }
 
-.rockTip[data-type='item'] > .tip-wrapper > .inner > .footer > .price [data-type='gold'] {
+.rockTip[data-type='item'] > .tip-wrapper > .inner > .footer > .price [data-type='gold'],
+.item-tip-content[data-tip-version='modern'] .modern-price > [data-type='gold'] {
     background-image: var(--rockTip-item--currency-gold);
     height: 1.3rem;
     width: 1.5rem;

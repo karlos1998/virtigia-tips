@@ -57,11 +57,8 @@
 .item-tip-content[data-tip-version='modern'] .modern-legendary-bonus,.item-tip-content[data-tip-version='modern'] .modern-legendary-bonus [data-role='value']{color:#87f187}
 .item-tip-content[data-tip-version='modern'] .modern-looted-with{color:#0f0;font-style:italic}
 .item-tip-content[data-tip-version='modern'] .modern-description{color:#c3b78e;text-align:center}
-.item-tip-content[data-tip-version='modern'] .struct>.requires{position:relative}
 .item-tip-content[data-tip-version='modern'] .struct>.requires>.attribute{font-weight:400}
 .item-tip-content[data-tip-version='modern'] .struct>.requires>.attribute[data-fulfilling='false']{font-weight:700}
-/* Value sits on the level row like in Margonem; without a level row it gets its own line. */
-.item-tip-content[data-tip-version='modern'] .struct>.requires:has(.attribute[data-stat='needLevel']:not([style*='display: none'])) .modern-price{position:absolute;right:0;bottom:0}
 .item-tip-content[data-tip-version='modern'] .modern-price{display:flex;justify-content:flex-end;align-items:center;gap:.25rem;color:#d6d6d6;font-weight:400}
 /* Inside the tooltip the retro item rules are more specific; restate the Margonem modern colours there. */
 .rockTip[data-version='modern'][data-type='item']>.tip-wrapper>.inner .attribute[data-stat='legendaryBon'],
