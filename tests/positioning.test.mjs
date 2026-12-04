@@ -4,7 +4,7 @@ import {createSSRApp, markRaw} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {useToolTip, RockTip} from '../dist/virtigia-tips.es.js';
 const originalWindow=globalThis.window;
-afterEach(()=>{globalThis.window=originalWindow;useToolTip().triggerOut(useToolTip().state.value.target);});
+afterEach(()=>{useToolTip().setFollowPointer(false);globalThis.window=originalWindow;useToolTip().triggerOut(useToolTip().state.value.target);});
 const rect=(left,top,width,height)=>({left,top,width,height,right:left+width,bottom:top+height});
 async function place(targetRect,tipSize,viewport=[1000,700],direction='top',bounds){
  globalThis.window={innerWidth:viewport[0],innerHeight:viewport[1],scrollX:0,scrollY:0};
@@ -65,3 +65,20 @@ test('does not position a tooltip after the pointer has already left',async()=>{
  assert.equal(api.state.value.opened,false);
  assert.equal(api.state.value.positionX,-9999);
 });
+
+ test('modern follows the pointer inside the same source; Classic stays element anchored',async()=>{
+ const {api}=await place(rect(400,300,32,32),[200,100]);
+ window.requestAnimationFrame=callback=>{callback();return 1};
+ api.updatePointer({clientX:410,clientY:310});
+ const classicX=api.state.value.positionX;
+ api.setFollowPointer(true); api.reposition();
+ assert.equal(api.state.value.positionX,424);
+ api.updatePointer({clientX:416,clientY:314}); api.reposition();
+ assert.equal(api.state.value.positionX,430);assert.equal(api.state.value.positionY,328);
+ api.setFollowPointer(false);api.reposition();assert.equal(api.state.value.positionX,classicX);
+ });
+ test('pointer tips flip and clamp at viewport edges',async()=>{
+ const {api}=await place(rect(980,670,20,20),[200,100]);
+ api.updatePointer({clientX:990,clientY:690});api.setFollowPointer(true);api.reposition();
+ assert.equal(api.state.value.positionX,776);assert.equal(api.state.value.positionY,576);
+ });

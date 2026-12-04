@@ -43,6 +43,23 @@ const state = ref<ToolTipState>({
 
 
 
+let followPointer = false
+let pointer: {x: number; y: number} | null = null
+let pointerFrame: number | undefined
+const setFollowPointer = (enabled: boolean) => {
+    followPointer = enabled
+    if (state.value.opened) reposition()
+}
+const updatePointer = (event: Pick<MouseEvent, 'clientX' | 'clientY'>) => {
+    if (!Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return
+    pointer = {x: event.clientX, y: event.clientY}
+    if (!followPointer || !state.value.opened || pointerFrame !== undefined) return
+    pointerFrame = window.requestAnimationFrame(() => {
+        pointerFrame = undefined
+        if (state.value.opened) reposition()
+    })
+}
+
 const reposition = (tipDirection: TipDirection = state.value.direction) => {
     if (!state.value.element || !state.value.target) return
     const rect = state.value.target.getBoundingClientRect()
@@ -50,6 +67,16 @@ const reposition = (tipDirection: TipDirection = state.value.direction) => {
     const [x, y, targetWidth, targetHeight] = bounds?.length === 4 && bounds.every(Number.isFinite) && bounds[2] >= 0 && bounds[3] >= 0
         ? bounds : [rect.left, rect.top, rect.width, rect.height]
     const {width, height} = state.value.element.getBoundingClientRect()
+    if (followPointer && pointer) {
+        const gap = 14, padding = 6
+        const left = pointer.x + gap + width <= window.innerWidth - padding
+            ? pointer.x + gap : pointer.x - width - gap
+        const top = pointer.y + gap + height <= window.innerHeight - padding
+            ? pointer.y + gap : pointer.y - height - gap
+        state.value.positionX = Math.max(padding, Math.min(left, window.innerWidth - width - padding))
+        state.value.positionY = Math.max(padding, Math.min(top, window.innerHeight - height - padding))
+        return
+    }
     const padding = 6, gap = 4
     const viewportWidth = window.innerWidth, viewportHeight = window.innerHeight
     const clamp = (value: number, size: number, viewport: number) =>
@@ -221,6 +248,7 @@ const ToolTipDirective = {
             if ((event as MouseEvent).buttons === 0) {
                 isMouseButtonPressed.value = false
             }
+            updatePointer(event as MouseEvent)
             const latest = (el as TipElement).__tipBinding ?? binding
             updateDataset(el, latest)
             await triggerEnter(el, latest)
@@ -281,6 +309,7 @@ const setupGlobalMouseListeners = () => {
     }
 
     // Add event listeners to document
+    document.addEventListener('mousemove', updatePointer, {passive: true})
     document.addEventListener('mousedown', handleMouseDown)
     document.addEventListener('mouseup', handleMouseUp)
     document.addEventListener('dragend', handleMouseUp)
@@ -288,6 +317,7 @@ const setupGlobalMouseListeners = () => {
 
     // Clean up function to remove event listeners
     return () => {
+        document.removeEventListener('mousemove', updatePointer)
         document.removeEventListener('mousedown', handleMouseDown)
         document.removeEventListener('mouseup', handleMouseUp)
         document.removeEventListener('dragend', handleMouseUp)
@@ -307,6 +337,8 @@ export const useToolTip = () => {
         setToolTipElement,
         triggerEnter,
         triggerOut,
-        reposition
+        reposition,
+        setFollowPointer,
+        updatePointer
     }
 }

@@ -9,7 +9,7 @@ import ItemTipContent from './itemTipContent.vue';
 import {findEquippedComparison} from '../utilities/itemComparison';
 import {TipProps} from "../typings/schematics";
 
-const { state, setToolTipElement, reposition } = useToolTip();
+const { state, setToolTipElement, reposition, setFollowPointer } = useToolTip();
 
 const position = computed(() => ({
     x: state.value.positionX,
@@ -164,6 +164,9 @@ const props = withDefaults(defineProps<TipProps>(), {
   tipVersion: 'retro',
   heroProfession: null,
 })
+
+watch(() => props.tipVersion, value => setFollowPointer(value === 'modern'), {immediate: true});
+onUnmounted(() => setFollowPointer(false));
 
 const comparisonItem = computed(() => props.tipVersion === 'modern' && state.value.itemPayload ? findEquippedComparison(state.value.itemPayload.schema.inner, props.equippedItems) : undefined);
 </script>
