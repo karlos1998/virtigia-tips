@@ -1,3 +1,5 @@
+export { default as PinnedItemTip } from "./RockTip/components/PinnedItemTip.vue";
+export {clampFloatingPosition} from "./RockTip/utilities/floatingPosition";
 export { default as PlayingCardIcon } from './RockTip/components/PlayingCardIcon.vue';
 import ToolTipDirective, { useToolTip } from "./tooltips/module";
 import RockTip from "./RockTip/components/rockTip.vue";
