@@ -683,6 +683,46 @@ RIP + PET + GATE
     font-weight: bold;
 }
 
+.rockTip[data-type='gate'] {
+    --rockTip-gate--rent-free: #b5f23d;
+    --rockTip-gate--rent-occupied: #ff4d4d;
+    --rockTip-gate--rent-own: #ffd24a;
+    --rockTip-gate--rent-key: #5ec8ff;
+}
+/* Retro text is already gold, so the own room needs a colour that stands apart from it. */
+.rockTip[data-type='gate'][data-version='retro'] {
+    --rockTip-gate--rent-own: #ff9f43;
+}
+/* Legacy mimics the old plain tips: muted colours, no bold. */
+.rockTip[data-type='gate'][data-version='legacy'] {
+    --rockTip-gate--rent-free: #9c6;
+    --rockTip-gate--rent-occupied: #d66;
+    --rockTip-gate--rent-own: #dc9;
+    --rockTip-gate--rent-key: #8ac;
+}
+.rockTip[data-type='gate'][data-version='legacy'] .gate-rent-status {
+    font-weight: normal;
+}
+.rockTip[data-type='gate'] .gate-hotel {
+    font-style: italic;
+    opacity: 0.85;
+}
+.rockTip[data-type='gate'] .gate-rent-status {
+    font-weight: bold;
+}
+.rockTip[data-type='gate'] .gate-rent-status[data-rent-status='FREE'] {
+    color: var(--rockTip-gate--rent-free);
+}
+.rockTip[data-type='gate'] .gate-rent-status[data-rent-status='OCCUPIED'] {
+    color: var(--rockTip-gate--rent-occupied);
+}
+.rockTip[data-type='gate'] .gate-rent-status[data-rent-status='OWN'] {
+    color: var(--rockTip-gate--rent-own);
+}
+.rockTip[data-type='gate'] .gate-rent-status[data-rent-status='KEY'] {
+    color: var(--rockTip-gate--rent-key);
+}
+
 .rockTip[data-type='pet'] {
     background-image: var(--rockTip-npc--background-mask);
 }

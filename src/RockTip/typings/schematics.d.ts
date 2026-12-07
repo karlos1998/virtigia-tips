@@ -131,12 +131,18 @@ export declare type RipSchema = {
         description?: string | null,
     }
 };
+export declare type GateRentStatus = 'FREE' | 'OCCUPIED' | 'OWN' | 'KEY';
+export declare type GateHotelRoom = {
+    status: GateRentStatus;
+    rentedUntil?: number | null;
+};
 export declare type GateSchema = {
     inner: {
         name: string,
         levelCapTop: number;
         levelCapBottom: number;
         locked: boolean;
+        hotelRoom?: GateHotelRoom | null;
     }
 }
 export declare type PetSchema = {

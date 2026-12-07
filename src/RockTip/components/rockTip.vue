@@ -85,6 +85,35 @@ const character = computed(() => {
 });
 const npc = computed(() => state.value.npcPayload || undefined);
 const heroAttendees = computed(() => npc.value?.schema.inner.heroAttendees ?? []);
+
+const gateRentLabels: Record<string, string> = {
+    FREE: 'Wolny',
+    OCCUPIED: 'Zajęty',
+    OWN: 'Twój pokój',
+    KEY: 'Masz klucz',
+};
+const gateHotelRoom = computed(() => {
+    const gate = state.value.gatePayload;
+    const room = gate ? gate.schema.inner.hotelRoom : null;
+    if (!room || !gateRentLabels[room.status]) {
+        return null;
+    }
+    const showRentEnd = (room.status === 'OWN' || room.status === 'KEY') && room.rentedUntil != null;
+    return {
+        status: room.status,
+        label: gateRentLabels[room.status],
+        rentedUntil: showRentEnd ? formatGateDateTime(room.rentedUntil as number) : null,
+    };
+});
+
+function formatGateDateTime(timestamp: number): string {
+    const date = new Date(Number(timestamp));
+    if (Number.isNaN(date.getTime())) {
+        return String(timestamp);
+    }
+    const pad = (value: number) => String(value).padStart(2, '0');
+    return `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
 const npcFinderName = ref<string>();
 watch([
     () => npc.value?.schema.inner.finderName,
@@ -572,7 +601,14 @@ const comparisonItem = computed(() => props.tipVersion === 'modern' && state.val
                     <div v-else-if="selfProperties.gatePayload.schema.inner.levelCapBottom">
                         Przejście dostępne od {{ selfProperties.gatePayload.schema.inner.levelCapBottom }} poziomu
                     </div>
-                    <div v-if="selfProperties.gatePayload.schema.inner.locked">
+                    <template v-if="gateHotelRoom">
+                        <div class="gate-hotel">Pokój do wynajęcia</div>
+                        <div class="gate-rent-status" :data-rent-status="gateHotelRoom.status">{{ gateHotelRoom.label }}</div>
+                        <div v-if="gateHotelRoom.rentedUntil" class="gate-rent-until">
+                            Wynajem do: {{ gateHotelRoom.rentedUntil }}
+                        </div>
+                    </template>
+                    <div v-else-if="selfProperties.gatePayload.schema.inner.locked">
                         (Wymaga klucza)
                     </div>
                 </div>

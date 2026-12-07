@@ -484,6 +484,58 @@ onMounted(() => {
       </span>
     </div>
 
+    <div>
+      <span>Tip pokoju hotelowego (FREE):</span>
+      <span v-tip.gate="{
+        name: 'Pokój 1',
+        levelCapTop: 0,
+        levelCapBottom: 0,
+        locked: false,
+        hotelRoom: { status: 'FREE' },
+      }">
+        Pokój 1
+      </span>
+    </div>
+
+    <div>
+      <span>Tip pokoju hotelowego (OCCUPIED):</span>
+      <span v-tip.gate="{
+        name: 'Pokój 2',
+        levelCapTop: 0,
+        levelCapBottom: 0,
+        locked: false,
+        hotelRoom: { status: 'OCCUPIED' },
+      }">
+        Pokój 2
+      </span>
+    </div>
+
+    <div>
+      <span>Tip pokoju hotelowego (OWN):</span>
+      <span v-tip.gate="{
+        name: 'Pokój 3',
+        levelCapTop: 0,
+        levelCapBottom: 0,
+        locked: false,
+        hotelRoom: { status: 'OWN', rentedUntil: Date.now() + 1000 * 60 * 60 * 24 * 30 },
+      }">
+        Pokój 3
+      </span>
+    </div>
+
+    <div>
+      <span>Tip pokoju hotelowego (KEY):</span>
+      <span v-tip.gate="{
+        name: 'Pokój 4',
+        levelCapTop: 0,
+        levelCapBottom: 0,
+        locked: false,
+        hotelRoom: { status: 'KEY', rentedUntil: Date.now() + 1000 * 60 * 60 * 24 * 7 },
+      }">
+        Pokój 4
+      </span>
+    </div>
+
   </div>
 
   <hr>
