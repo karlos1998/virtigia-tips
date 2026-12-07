@@ -45,7 +45,7 @@ const itemOrders = computed(() => {
  * Modern (Margonem "ni") splits some stats into their own sections: legendary bonus, who looted the item and the
  * description. Retro and legacy keep the original single blocks.
  */
-const MODERN_OWN_SECTION = new Set(['legendaryBon', 'lootedWith', 'description']);
+const MODERN_OWN_SECTION = new Set(['legendaryBonuses', 'lootedWith', 'description']);
 const isModern = computed(() => props.tipVersion === 'modern');
 const bonusStats = computed(() => isModern.value ? itemOrders.value.bonuses.filter(stat => !MODERN_OWN_SECTION.has(stat)) : itemOrders.value.bonuses);
 const tagStats = computed(() => isModern.value ? itemOrders.value.tags.filter(stat => !MODERN_OWN_SECTION.has(stat)) : itemOrders.value.tags);
@@ -184,7 +184,7 @@ function isLimitFulfilled(attributeName: string): boolean {
             </div>
 
             <template v-if="isModern && item.attributes && item.category !== 'renewable'">
-                <div v-if="modernSection('legendaryBon')" class="modern-legendary-bonus attribute" data-stat="legendaryBon" v-html="renderItemAttribute('legendaryBon', item.attributes)" />
+                <div v-if="modernSection('legendaryBonuses')" class="modern-legendary-bonus attribute" data-stat="legendaryBonuses" v-html="renderItemAttribute('legendaryBonuses', item.attributes)" />
                 <div v-if="modernSection('lootedWith')" class="modern-looted-with attribute" data-stat="lootedWith" v-html="modernLootedWith" />
                 <div v-if="modernSection('description')" class="modern-description attribute" data-stat="description" v-html="renderItemAttribute('description', item.attributes)" />
             </template>
@@ -258,7 +258,7 @@ function isLimitFulfilled(attributeName: string): boolean {
 }
 
 .item-tip-content > .header > .rarity[data-type='legendary'],
-.item-tip-content .attribute[data-stat='legendaryBon'] {
+.item-tip-content .attribute[data-stat='legendaryBonuses'] {
     color: var(--rockTip-item--rarity-legendary, #f44);
 }
 

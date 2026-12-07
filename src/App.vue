@@ -149,7 +149,7 @@ onMounted(() => {
     "frostDamage": ["4", "4444"],
     "fireDamage": "888",
 
-    "legendaryBon": ["superCriticalHitChance", "14"],
+    "legendaryBonuses": [{"type": "superCriticalHitChance", "value": 14}, {"type": "pushBack", "value": 8}],
 
     "lootedWith": {
       "looterName": "Ronnie Radke",

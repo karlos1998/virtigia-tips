@@ -184,7 +184,7 @@ test('modern item tip puts legendary bonus, loot info and description in own sec
  globalThis.document = {createElement: () => { const box = {}; Object.defineProperty(box, 'innerHTML', {set(v) { box.value = v; }}); return box; }};
  try {
   const legendary = {id: 'ring', name: 'Kościany sygnet szamana', category: 'rings', rarity: 'legendary', price: 558890, currency: 'gold', attributes: {
-   criticalChance: 3, legendaryBon: ['angelTouchHealingChance', 7],
+   criticalChance: 3, legendaryBonuses: [{type: 'angelTouchHealingChance', value: 7}],
    lootedWith: {looterName: 'Karlos', looterGender: 'm', groupInfo: ['x'], timestamp: 1789900000, npcName: 'Tezcatlipoca'},
    description: 'Patrząc w zgasłe oczodoły', isPermanentlyBounded: true, needLevel: 258, needProfessions: ['b', 'h'],
   }};
@@ -195,7 +195,7 @@ test('modern item tip puts legendary bonus, loot info and description in own sec
   assert.match(modern, /class="modern-price"><span>Wartość: 558\.89k<\/span><div data-type="gold"><\/div>/);
   assert.match(modern, /modern-looted-with[^>]*>W dniu \d{2}\.\d{2}\.2026 .*Tezcatlipoca przez Karlos/);
   assert.match(retro0, /W dniu \d{1,2}\/\d{1,2}\/2026/);
-  assert.equal((modern.match(/data-stat="legendaryBon"/g) || []).length, 1);
+  assert.equal((modern.match(/data-stat="legendaryBonuses"/g) || []).length, 1);
   assert.doesNotMatch(modern, /class="footer"/);
 
   const retro = await renderToString(createSSRApp(ItemTipContent, {item: legendary}));

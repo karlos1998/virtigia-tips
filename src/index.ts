@@ -14,6 +14,8 @@ export type {ItemEmotionInfo} from "./RockTip/constants/itemEmotions";
 export {findEquippedComparison, attributeDifference, missingComparisonStats} from "./RockTip/utilities/itemComparison";
 export {resolveItemBinding} from "./RockTip/utilities/itemBinding";
 export type {ItemBinding} from "./RockTip/utilities/itemBinding";
+export {resolveLegendaryBonuses, LEGENDARY_BONUS_TYPES} from "./RockTip/utilities/legendaryBonuses";
+export type {ItemLegendaryBonus} from "./RockTip/utilities/legendaryBonuses";
 
 export {
   ToolTipDirective,

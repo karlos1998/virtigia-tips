@@ -479,8 +479,8 @@ HTML
     zoom: 0.85;
 }
 
-.rockTip[data-type='item'] > .tip-wrapper > .inner .attribute[data-stat='legendaryBon'] [data-role='value'],
-.rockTip[data-type='item'] > .tip-wrapper > .inner .attribute[data-stat='legendaryBon'] {
+.rockTip[data-type='item'] > .tip-wrapper > .inner .attribute[data-stat='legendaryBonuses'] [data-role='value'],
+.rockTip[data-type='item'] > .tip-wrapper > .inner .attribute[data-stat='legendaryBonuses'] {
     color: var(--rockTip-item--rarity-legendary);
 }
 

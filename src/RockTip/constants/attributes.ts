@@ -78,6 +78,7 @@ ShO9KukHxab7dzwZ2ngYldAZQrLCDLE1xTCXtrd1xkqiO1Y=
 
 import type {ItemPayload} from "../typings/payloads";
 import {resolveItemBinding} from "../utilities/itemBinding";
+import {resolveLegendaryBonuses} from "../utilities/legendaryBonuses";
 
 export namespace Attributes {
     export namespace Typings {
@@ -121,7 +122,7 @@ export namespace Attributes {
             {"priority": 12, "name": "quantity"},
             {"priority": 12, "name": "canSplit"},
             {"priority": 12, "name": "maxQuantity"},
-            {"priority": 11, "name": "legendaryBon"},
+            {"priority": 11, "name": "legendaryBonuses"},
             {"priority": 11, "name": "lootedWith"},
             {"priority": 11, "name": "petSrc"},
             {"priority": 11, "name": "legendaryLootChanceBonusPercent"},
@@ -281,7 +282,9 @@ export namespace Attributes {
                     const attributes = itemData.schema.inner.attributes;
                     const isPresent = currentAttributeName.name === 'binding'
                         ? resolveItemBinding(attributes) !== undefined
-                        : attributes[currentAttributeName.name];
+                        : currentAttributeName.name === 'legendaryBonuses'
+                            ? resolveLegendaryBonuses(attributes).length > 0
+                            : attributes[currentAttributeName.name];
                     if (isPresent) {
                         continue;
                     }

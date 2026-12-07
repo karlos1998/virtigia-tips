@@ -3,8 +3,8 @@ export type ItemBinding = 'BINDS_ON_EQUIP' | 'BOUND' | 'PERMANENTLY_BOUND' | 'BI
 const BINDINGS = new Set<string>(['BINDS_ON_EQUIP', 'BOUND', 'PERMANENTLY_BOUND', 'BINDS_PERMANENTLY_ON_BUY']);
 
 /**
- * Item binding is one state. New items carry it as `binding`; older payloads still use the legacy boolean flags,
- * which could even be set together (e.g. permanently bound and binds after equip). The strongest one wins.
+ * Item binding is one state, stored as `binding`. Snapshots saved before the change (forum tags, lootlog) still use
+ * the legacy boolean flags, which could even be set together; the strongest one wins.
  */
 export function resolveItemBinding(attributes: Record<string, unknown> | null | undefined): ItemBinding | undefined {
     if (!attributes) {

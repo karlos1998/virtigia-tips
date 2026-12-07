@@ -61,8 +61,8 @@
 .item-tip-content[data-tip-version='modern'] .struct>.requires>.attribute[data-fulfilling='false']{font-weight:700}
 .item-tip-content[data-tip-version='modern'] .modern-price{display:flex;justify-content:flex-end;align-items:center;gap:.25rem;color:#d6d6d6;font-weight:400}
 /* Inside the tooltip the retro item rules are more specific; restate the Margonem modern colours there. */
-.rockTip[data-version='modern'][data-type='item']>.tip-wrapper>.inner .attribute[data-stat='legendaryBon'],
-.rockTip[data-version='modern'][data-type='item']>.tip-wrapper>.inner .attribute[data-stat='legendaryBon'] [data-role='value']{color:#87f187}
+.rockTip[data-version='modern'][data-type='item']>.tip-wrapper>.inner .attribute[data-stat='legendaryBonuses'],
+.rockTip[data-version='modern'][data-type='item']>.tip-wrapper>.inner .attribute[data-stat='legendaryBonuses'] [data-role='value']{color:#87f187}
 .rockTip[data-version='modern'][data-type='item']>.tip-wrapper>.inner .attribute[data-stat='lootedWith']{color:#0f0;font-style:italic}
 .rockTip[data-version='modern'][data-type='item']>.tip-wrapper>.inner .attribute[data-stat='description']{color:#c3b78e;font-style:normal;font-weight:400;margin-top:0;text-align:center}
 .rockTip[data-version='modern'][data-type='item']>.tip-wrapper>.inner>.struct>.requires>.attribute{font-weight:400}
