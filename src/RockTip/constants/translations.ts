@@ -78,6 +78,7 @@ ShO9KukHxab7dzwZ2ngYldAZQrLCDLE1xTCXtrd1xkqiO1Y=
 
 import {escapeTipHtml} from '../utilities/discordTip';
 import {describeItemEmotion} from './itemEmotions';
+import {resolveItemBinding} from '../utilities/itemBinding';
 
 export namespace Translations {
     export const professions = {
@@ -613,6 +614,20 @@ export namespace Translations {
         "isNonStoreableInClanDeposit": () => {
             return "Przedmiotu nie można przechowywać w depozycie klanowym";
         },
+        "binding": (_value: unknown, attributes?: Record<string, unknown>) => {
+            switch (resolveItemBinding(attributes ?? {binding: _value})) {
+                case 'BINDS_ON_EQUIP':
+                    return "Wiąże po założeniu";
+                case 'BOUND':
+                    return "Związany z właścicielem";
+                case 'PERMANENTLY_BOUND':
+                    return "Związany z właścicielem na stałe";
+                case 'BINDS_PERMANENTLY_ON_BUY':
+                    return "Wiąże na stałe po kupieniu";
+                default:
+                    return "";
+            }
+        },
         "isBindPermanentlyAfterBuy": () => {
             return "Wiąże na stałe po kupieniu";
         },
@@ -629,7 +644,7 @@ export namespace Translations {
             return "Tego przedmiotu nie można wystawiać na aukcję";
         },
         "isBoundToOwner": () => {
-            return "Związany z włascicielem";
+            return "Związany z właścicielem";
         },
         "isRecovered": () => {
             return "Przedmiot odzyskany, obniżona wartość";

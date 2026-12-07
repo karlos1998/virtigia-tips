@@ -190,7 +190,7 @@ test('modern item tip puts legendary bonus, loot info and description in own sec
   }};
   const modern = await renderToString(createSSRApp(ItemTipContent, {item: legendary, tipVersion: 'modern', heroLvl: 300, heroProfession: 'w'}));
   const retro0 = await renderToString(createSSRApp(ItemTipContent, {item: legendary}));
-  const order = ['data-stat="criticalChance"', 'modern-legendary-bonus', 'modern-looted-with', 'modern-description', 'data-stat="isPermanentlyBounded"', 'data-stat="needProfessions"', 'data-stat="needLevel"', 'modern-price'];
+  const order = ['data-stat="criticalChance"', 'modern-legendary-bonus', 'modern-looted-with', 'modern-description', 'data-stat="binding"', 'data-stat="needProfessions"', 'data-stat="needLevel"', 'modern-price'];
   order.reduce((previous, marker) => { const at = modern.indexOf(marker); assert.ok(at > previous, marker); return at; }, -1);
   assert.match(modern, /class="modern-price"><span>Wartość: 558\.89k<\/span><div data-type="gold"><\/div>/);
   assert.match(modern, /modern-looted-with[^>]*>W dniu \d{2}\.\d{2}\.2026 .*Tezcatlipoca przez Karlos/);

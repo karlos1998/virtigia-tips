@@ -12,6 +12,8 @@ export {discordTipHtml, escapeTipHtml} from "./RockTip/utilities/discordTip";
 export {ITEM_EMOTIONS, describeItemEmotion} from "./RockTip/constants/itemEmotions";
 export type {ItemEmotionInfo} from "./RockTip/constants/itemEmotions";
 export {findEquippedComparison, attributeDifference, missingComparisonStats} from "./RockTip/utilities/itemComparison";
+export {resolveItemBinding} from "./RockTip/utilities/itemBinding";
+export type {ItemBinding} from "./RockTip/utilities/itemBinding";
 
 export {
   ToolTipDirective,

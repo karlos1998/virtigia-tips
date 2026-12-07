@@ -77,6 +77,7 @@ ShO9KukHxab7dzwZ2ngYldAZQrLCDLE1xTCXtrd1xkqiO1Y=
 */
 
 import type {ItemPayload} from "../typings/payloads";
+import {resolveItemBinding} from "../utilities/itemBinding";
 
 export namespace Attributes {
     export namespace Typings {
@@ -217,16 +218,11 @@ export namespace Attributes {
             {"priority": 1, "name": "description"},
             {"priority": 1, "name": "upgradedWith"},
             {"priority": 2, "name": "isNonStoreableInClanDeposit"},
-            {"priority": 1, "name": "isBindPermanentlyAfterBuy"},
             {"priority": 2, "name": "isNonStoreableInDeposit"},
-            {"priority": 1, "name": "isPermanentlyBounded"},
+            {"priority": 1, "name": "binding"},
             {"priority": 2, "name": "isLowerLevelScroll"},
-            {"priority": 1, "name": "isBindsAfterEquip"},
-            {"priority": 2, "name": "isUnbindingScroll"},
             {"priority": 2, "name": "isNotAuctionable"},
-            {"priority": 1, "name": "isBoundToOwner"},
             {"priority": 2, "name": "isSummonScroll"},
-            {"priority": 2, "name": "isUnbindScroll"},
             {"priority": 2, "name": "isUndoScroll"},
             {"priority": 2, "name": "isRecovered"},
             {"priority": 2, "name": "isCursed"},
@@ -282,7 +278,11 @@ export namespace Attributes {
                 const currentOrder = orderValue[priorityOffset];
                 for (let attributeOffset = 0; attributeOffset !== currentOrder.length; attributeOffset++) {
                     const currentAttributeName = currentOrder[attributeOffset];
-                    if (itemData.schema.inner.attributes[currentAttributeName.name]) {
+                    const attributes = itemData.schema.inner.attributes;
+                    const isPresent = currentAttributeName.name === 'binding'
+                        ? resolveItemBinding(attributes) !== undefined
+                        : attributes[currentAttributeName.name];
+                    if (isPresent) {
                         continue;
                     }
 
