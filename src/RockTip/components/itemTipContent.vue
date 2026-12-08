@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {computed} from 'vue';
+import {resolveItemBinding} from '../utilities/itemBinding';
 import PlayingCardTipContent from './playingCardTipContent.vue';
 import {attributeDifference, comparisonStats, missingComparisonStats} from '../utilities/itemComparison';
 import {Attributes} from '../constants/attributes';
@@ -48,7 +49,11 @@ const itemOrders = computed(() => {
 const MODERN_OWN_SECTION = new Set(['legendaryBonuses', 'lootedWith', 'description']);
 const isModern = computed(() => props.tipVersion === 'modern');
 const bonusStats = computed(() => isModern.value ? itemOrders.value.bonuses.filter(stat => !MODERN_OWN_SECTION.has(stat)) : itemOrders.value.bonuses);
-const tagStats = computed(() => isModern.value ? itemOrders.value.tags.filter(stat => !MODERN_OWN_SECTION.has(stat)) : itemOrders.value.tags);
+const tagStats = computed(() => itemOrders.value.tags.filter(stat =>
+    !(isModern.value && MODERN_OWN_SECTION.has(stat))
+    && !(props.item.category === 'talismans' && props.item.activated && stat === 'binding')));
+const talismanStatus = computed(() => resolveItemBinding(props.item.attributes) === 'PERMANENTLY_BOUND'
+    ? 'Aktywny i związany z właścicielem na stałe' : 'Aktywny i związany z właścicielem');
 const modernSection = (stat: string) => isModern.value
     && (itemOrders.value.bonuses.includes(stat) || itemOrders.value.tags.includes(stat))
     && !!renderItemAttribute(stat, props.item.attributes ?? {});
@@ -197,6 +202,11 @@ function isLimitFulfilled(attributeName: string): boolean {
                     />
                     <div v-else><b>Nieznany tag: {{ currentStat }}</b></div>
                 </div>
+            </div>
+
+            <div v-if="item.category === 'talismans'" class="tags talisman-status">
+                <div v-if="item.activated" class="attribute" data-stat="activated">{{ talismanStatus }}</div>
+                <div v-else class="attribute" data-stat="activationHint">Przeciągnij na Postać, by aktywować</div>
             </div>
 
             <div v-if="item.attributes && item.category !== 'renewable'" class="requires">

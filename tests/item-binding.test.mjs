@@ -39,3 +39,20 @@ test('binding wins over legacy flags and unbound items show nothing', async () =
  assert.equal(resolveItemBinding({isBoundToOwner: false}), undefined);
  assert.equal(bindingLines(await render({strength: 5})).length, 0);
 });
+
+
+test('talisman activation and binding render together without duplicate binding lines', async () => {
+ for (const tipVersion of ['retro', 'legacy', 'modern']) {
+  for (const binding of ['BINDS_ON_EQUIP', 'BOUND', 'PERMANENTLY_BOUND']) {
+   const tip = activated => renderToString(createSSRApp(ItemTipContent, {item: {...base, category: 'talismans', activated, attributes: {binding}}, tipVersion}));
+   const inactive = await tip(false);
+   assert.ok(inactive.includes('Przeciągnij na Postać, by aktywować'));
+   assert.ok(!inactive.includes('Aktywny i'));
+   const active = await tip(true);
+   assert.ok(active.includes(binding === 'PERMANENTLY_BOUND' ? 'Aktywny i związany z właścicielem na stałe' : 'Aktywny i związany z właścicielem'));
+   assert.ok(!active.includes('Przeciągnij'));
+   assert.ok(!active.includes('Wiąże po założeniu'));
+   assert.equal((active.match(/związany z właścicielem/g) ?? []).length, 1);
+  }
+ }
+});

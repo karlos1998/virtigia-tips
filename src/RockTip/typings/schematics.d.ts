@@ -86,6 +86,7 @@ export declare type ItemSchema = {
         x: number
     },
     inner: {
+        activated?: boolean,
         attributes: Record<string, any>,
         category: string,
         currency?: string,
