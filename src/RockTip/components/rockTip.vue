@@ -384,7 +384,7 @@ const comparisonItem = computed(() => props.tipVersion === 'modern' && state.val
                     </section>
                 </div>
                 <ItemTipContent
-                    v-else-if="selfProperties.itemPayload.schema.inner.category === 'playingCards'"
+                    v-else-if="['playingCards', 'talismans'].includes(selfProperties.itemPayload.schema.inner.category)"
                     :item="selfProperties.itemPayload.schema.inner"
                     :show-id="selfProperties.itemPayload.schema.showId"
                     :hero-lvl="heroLvl"

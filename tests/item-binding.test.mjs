@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createSSRApp} from 'vue';
 import {renderToString} from '@vue/server-renderer';
-import {ItemTipContent, resolveItemBinding} from '../dist/virtigia-tips.es.js';
+import {ItemTipContent, RockTip, useToolTip, resolveItemBinding} from '../dist/virtigia-tips.es.js';
 
 const base = {id: 'sword', name: 'Miecz', category: 'oneHanded', rarity: 'common', price: 0};
 const render = async (attributes, tipVersion = 'retro') =>
@@ -55,4 +55,18 @@ test('talisman activation and binding render together without duplicate binding 
    assert.equal((active.match(/związany z właścicielem/g) ?? []).length, 1);
   }
  }
+});
+
+
+test('actual RockTip uses activation-aware content in classic as well as modern', async () => {
+ const {state} = useToolTip();
+ try {
+  for (const activated of [false, true]) {
+   state.value.itemPayload = {schema:{inner:{...base,category:'talismans',activated,attributes:{binding:activated?'BOUND':'BINDS_ON_EQUIP'}},showId:false}};
+   for (const tipVersion of ['legacy','retro','modern']) {
+    const html = await renderToString(createSSRApp(RockTip,{tipVersion}));
+    assert.ok(html.includes(activated ? 'Aktywny i związany z właścicielem' : 'Przeciągnij na Postać, by aktywować'), tipVersion);
+   }
+  }
+ } finally { state.value.itemPayload = false; }
 });
